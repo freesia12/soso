@@ -3,6 +3,7 @@ const logger = require('morgan');
 const axios = require('axios'); // npm install axio --save
 //const list = require('./data'); // X
 const firebase = require('./firebase');
+const cors = require('cors');
 
 // npm install morgan --save
 var app = express()
@@ -16,6 +17,7 @@ app.use(express.static('public')); //html, image 등 정적파일 제공 폴더 
 app.get('/', (req, res) => {
     res.sendFile('index.html')
 }) 
+app.use(cors({ origin : '*'}));
 
 //app.get('/',(req,res) => {
 //    res.send('Hello World!')
@@ -78,7 +80,7 @@ app.post('/likes', async (req, res) => {
     res.json({msg : 'OK'});
 })
 
-app.delete('likes/:id', async (req, res) =>{
+app.delete('/likes/:id', async (req, res) => {
     let db = firebase.firestore();
     let r = await db.collection('likes').doc(req.params.id).delete();
     res.json({msg : 'OK'});
